@@ -1,8 +1,21 @@
 {
   "common": {
     "name": "weather-insights",
-    "version": "0.0.2",
+    "version": "0.0.3",
     "news": {
+      "0.0.3": {
+        "en": "widget: a click shows it enlarged in a dialog, with a finer chart (every 6 h) and a legend; can be switched off in the settings",
+        "de": "Widget: Ein Klick vergrößert, mit feinerer Grafik (alle 6 h) und Legende; abschaltbar in den Einstellungen",
+        "ru": "виджет: щелчок показывает его увеличенное изображение в диалоговом окне с более тонкой диаграммой (каждые 6 часов) и легендой; его можно отключить в настройках",
+        "pt": "widget: um clique o mostra ampliado, com um gráfico mais fino (a cada 6 h) e uma legenda; pode ser desligado",
+        "nl": "widget: met één klik wordt het vergroot weergegeven in een dialoogvenster, met een fijnere grafiek (elke 6 uur) en een legenda; kan worden uitgeschakeld in de instellingen",
+        "fr": "widget : un clic l'agrandit dans une boîte de dialogue, avec un graphique plus fin (toutes les 6 h) et une légende ; désactivable",
+        "it": "widget: un clic lo mostra ingrandito, con un grafico (ogni 6 ore) e una legenda; disattivabile nelle impostazioni",
+        "es": "widget: un clic lo muestra ampliado en un cuadro de diálogo, con un gráfico más fino (cada 6 h) y una leyenda; se puede desactivar en los ajustes",
+        "pl": "widget: kliknięcie pokazuje powiększenie w oknie dialogowym, z drobniejszym wykresem (co 6 godzin) i legendą; można go wyłączyć w ustawieniach",
+        "uk": "віджет: клік показує його збільшеним у діалоговому вікні з більш тонкою діаграмою (кожні 6 годин) та легендою; можна вимкнути в налаштуваннях",
+        "zh-cn": "小部件：点击即可在对话框中放大显示，图表更精细（每 6 小时）和图例；可以在设置中关闭"
+      },
       "0.0.2": {
         "en": "the integration tests use `@iobroker/testing` instead of `@iobroker/legacy-testing`; they work with js-controller 8 now, which has no install script any more\nfirst release with npm trusted publishing (provenance)",
         "de": "Die Integrationstests nutzen `@iobroker /testing` statt `@iobroker /legacy-testing`; sie laufen jetzt mit JS-Controller 8, das kein Installationsskript mehr hat\nErste Version mit NPM Trusted Publishing (Herkunft)",

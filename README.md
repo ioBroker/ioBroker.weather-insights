@@ -103,7 +103,7 @@ both groups and `health.suggestedSensitivity` names the sensitivity that separat
    Placeholder for the next version (at the beginning of the line):
    ### **WORK IN PROGRESS**
 -->
-### **WORK IN PROGRESS**
+### 0.0.3 (2026-11-29)
 
 - (@GermanBluefox) widget: a click shows it enlarged in a dialog, with a finer chart (every 6 h) and a legend; can be switched off in the settings
 
