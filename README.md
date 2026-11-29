@@ -99,7 +99,7 @@ both groups and `health.suggestedSensitivity` names the sensitivity that separat
    Placeholder for the next version (at the beginning of the line):
    ### **WORK IN PROGRESS**
 -->
-### **WORK IN PROGRESS**
+### 0.0.2 (2026-11-29)
 
 - (@GermanBluefox) the integration tests use `@iobroker/testing` instead of `@iobroker/legacy-testing`; they work with js-controller 8 now, which has no install script any more
 - (@GermanBluefox) first release with npm trusted publishing (provenance)

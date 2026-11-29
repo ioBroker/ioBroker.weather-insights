@@ -1,8 +1,21 @@
 {
   "common": {
     "name": "weather-insights",
-    "version": "0.0.1",
+    "version": "0.0.2",
     "news": {
+      "0.0.2": {
+        "en": "the integration tests use `@iobroker/testing` instead of `@iobroker/legacy-testing`; they work with js-controller 8 now, which has no install script any more\nfirst release with npm trusted publishing (provenance)",
+        "de": "Die Integrationstests nutzen `@iobroker /testing` statt `@iobroker /legacy-testing`; sie laufen jetzt mit JS-Controller 8, das kein Installationsskript mehr hat\nErste Version mit NPM Trusted Publishing (Herkunft)",
+        "ru": "интеграционные тесты используют `@iobroker /testing` вместо `@iobroker /legacy-testing`; теперь они работают с js-controller 8, в котором больше нет сценария установки\nпервый релиз с доверенной публикацией npm (происхождение)",
+        "pt": "os testes de integração usam `@iobroker /testing` em vez de `@iobroker /legacy-testing`; agora funcionam com o js-controller 8, que não tem mais script\nprimeira versão com npm trusted publishing (origem)",
+        "nl": "de integratietests gebruiken `@iobroker /testing` in plaats van `@iobroker /legacy-testing`; ze werken nu met js-controller 8, die geen installatiescript meer heeft\neerste uitgave met npm trusted publishing (herkomst)",
+        "fr": "les tests d'intégration utilisent @iobroker /testing au lieu de @iobroker /legacy-testing ; ils fonctionnent avec js-controller 8, qui n'a plus de script d'installation\npremière sortie avec NPM Trusted Publishing (provenance)",
+        "it": "i test di integrazione usano @iobroker /testing invece di @iobroker /legacy-testing; ora funzionano con js-controller 8, che non ha più script di installazione\nprima release con npm trusted publishing (provenienza)",
+        "es": "las pruebas de integración usan `@iobroker /testing` en lugar de `@iobroker /legacy-testing`; ahora funcionan con js-controller 8, que ya no tiene guion de instalación\nprimer lanzamiento con npm Trusted Publishing (procedencia)",
+        "pl": "testy integracyjne używają „@iobroker /testing” zamiast „@iobroker /legacy-testing”; współpracują teraz z js-controller 8, który nie ma już skryptu instalacyjnego\npierwsze wydanie z zaufanym publikowaniem npm (pochodzenie)",
+        "uk": "тести інтеграції використовують `@iobroker /testing` замість `@iobroker /legacy-testing`; тепер вони працюють з js-controller 8, який більше не має сценарію встановлення\nперший випуск з довіреною публікацією npm (походження)",
+        "zh-cn": "集成测试使用 '@iobroker /testing' 而不是 @iobroker /legacy-testing `；它们现在可以与 js-controller 8 一起使用，后者已经没有安装脚本了\n首次使用 npm 可信发布版本（来源）"
+      },
       "0.0.1": {
         "en": "Initial release: pressure tendency, Zambretti forecast, storm, humidity, ventilation, wind, frost, fog, thunderstorms, fronts and weather sensitivity\nWeb component for vis-2, devices, Aura and the admin overview",
         "de": "Erste Version: Drucktendenz, Zambretti-Vorhersage, Sturm, Feuchte, Lüftung, Wind, Frost, Nebel, Gewitter, Fronten und Wetterfühligkeit\nWeb Component für vis-2, Geräte, Aura und die Übersicht im Admin",
