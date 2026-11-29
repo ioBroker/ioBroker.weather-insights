@@ -122,6 +122,23 @@
                     "uk": "Показувати метеочутливість",
                     "zh-cn": "显示天气敏感"
                 }
+            },
+            "enlarge": {
+                "type": "checkbox",
+                "default": true,
+                "label": {
+                    "en": "Enlarge on click",
+                    "de": "Bei Klick vergrößert anzeigen",
+                    "ru": "Увеличивать по щелчку",
+                    "pt": "Ampliar ao clicar",
+                    "nl": "Vergroten bij klikken",
+                    "fr": "Agrandir au clic",
+                    "it": "Ingrandisci al clic",
+                    "es": "Ampliar al hacer clic",
+                    "pl": "Powiększ po kliknięciu",
+                    "uk": "Збільшувати за клацанням",
+                    "zh-cn": "点击放大"
+                }
             }
         }
     }

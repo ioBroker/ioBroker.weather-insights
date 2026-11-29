@@ -5,6 +5,7 @@
 export const STYLES = `
 :host {
     display: block;
+    position: relative;
     width: 100%;
     height: 100%;
     container-type: size;
@@ -26,6 +27,51 @@ export const STYLES = `
     font-family: var(--iob-font-family, sans-serif);
     font-size: clamp(10px, 3.6cqmin, 18px);
     overflow: hidden;
+}
+.clickable {
+    cursor: pointer;
+}
+/* room for the button in the corner */
+.clickable .head {
+    padding-right: 2em;
+}
+.enlarge {
+    position: absolute;
+    top: 1.5cqmin;
+    right: 1.5cqmin;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2em;
+    height: 2em;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--iob-text-secondary);
+    font-size: clamp(10px, 3.6cqmin, 18px);
+    cursor: pointer;
+    opacity: 0.6;
+}
+.enlarge:hover,
+.enlarge:focus-visible {
+    opacity: 1;
+    background: var(--iob-divider, rgba(127, 127, 127, 0.2));
+}
+.enlarge:focus-visible {
+    outline: 2px solid var(--iob-primary, #1976d2);
+}
+.enlarge[hidden] {
+    display: none;
+}
+.enlarge svg {
+    width: 1.1em;
+    height: 1.1em;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
 }
 .message {
     margin: auto;
@@ -123,6 +169,37 @@ export const STYLES = `
 }
 .band {
     opacity: 0.18;
+}
+.legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3em 1.2em;
+    margin-top: -1cqmin;
+    color: var(--iob-text-secondary);
+    font-size: 0.8em;
+}
+.legend span {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4em;
+}
+.legend .line {
+    width: 1.8em;
+    border-top: 2.5px solid var(--iob-primary, #1976d2);
+}
+.legend .dashed {
+    border-top-style: dashed;
+    opacity: 0.75;
+}
+.legend .box {
+    width: 0.9em;
+    height: 0.9em;
+    border-radius: 2px;
+    background: currentColor;
+    opacity: 0.35;
+}
+.legend .box + .box {
+    margin-left: -0.25em;
 }
 .warnings {
     display: flex;

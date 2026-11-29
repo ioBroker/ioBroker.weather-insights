@@ -4,16 +4,24 @@
  * weather sensitivity (migraine) for today, tomorrow and the day after. Shown alike by vis-2, devices, Aura and
  * admin (the tab "Overview" of the instance configuration).
  *
+ * A click shows the same view enlarged in a dialog of the host (devices: its own dialog, elsewhere the `<dialog>` of
+ * the browser), with a finer chart: on a small tile the texts of the chart are hard to read.
+ *
  * Plain DOM, no framework: the module brings the base class and nothing else, so it needs no React of the host.
  */
 import { defineWebComponent, IobWebComponent } from '@iobroker/web-components/element';
 
-import { STATES, TAG, type InsightsSettings, type InsightsState } from './constants.ts';
+import { ENLARGE_EVENT, STATES, TAG, type InsightsSettings, type InsightsState } from './constants.ts';
 import { word, type WordKey } from './i18n.ts';
+import { NAME } from './manifest.ts';
 import { STYLES } from './styles.ts';
 
 const INSTANCE_PREFIX = 'system.adapter.';
 const HOUR = 3_600_000;
+
+/** The enlarged view, in px; the host gives less on a small screen */
+const DIALOG_WIDTH = 900;
+const DIALOG_HEIGHT = 620;
 
 type Values = Partial<Record<InsightsState, ioBroker.StateValue>>;
 type CoursePoint = [number, number, number];
@@ -79,13 +87,73 @@ function sampleValues(): Values {
 }
 
 const ARROW = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>';
+const ENLARGE_ICON =
+    '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg>';
 
 class WeatherInsightsElement extends IobWebComponent<InsightsSettings> {
-    readonly #shadow: ShadowRoot;
+    /** Drawn again on every change; the button stays, so it keeps the focus */
+    readonly #content: HTMLDivElement;
+
+    readonly #enlargeButton: HTMLButtonElement;
+
+    /** The element is the enlarged view in a dialog: no button, no click, the finer chart */
+    #inDialog = false;
+
+    #dialogOpen = false;
 
     constructor() {
         super();
-        this.#shadow = this.attachShadow({ mode: 'open' });
+        const shadow = this.attachShadow({ mode: 'open' });
+        const style = document.createElement('style');
+        style.textContent = STYLES;
+        this.#content = document.createElement('div');
+        this.#enlargeButton = document.createElement('button');
+        this.#enlargeButton.type = 'button';
+        this.#enlargeButton.className = 'enlarge';
+        this.#enlargeButton.hidden = true;
+        this.#enlargeButton.innerHTML = ENLARGE_ICON;
+        shadow.append(style, this.#content, this.#enlargeButton);
+        // a click anywhere on the element, the button included (Enter and Space click a button)
+        this.addEventListener('click', () => void this.#enlarge());
+    }
+
+    /** Not in edit mode: the host needs the clicks to select and move the element */
+    #canEnlarge(): boolean {
+        return (
+            !this.#inDialog &&
+            !this.editMode &&
+            this.settings.enlarge !== false &&
+            !!getInstance(this.settings.instance)
+        );
+    }
+
+    /** The same view in a dialog: a new element with the socket, the theme and the settings of this one */
+    async #enlarge(): Promise<void> {
+        if (this.#dialogOpen || !this.#canEnlarge()) {
+            return;
+        }
+        // the event first: a host may answer the click itself
+        if (!this.emit(ENLARGE_EVENT, { instance: getInstance(this.settings.instance) })) {
+            return;
+        }
+        const element = document.createElement(TAG);
+        // another version of the module may have defined the tag first: it shows the view, only less fine
+        if (element instanceof WeatherInsightsElement) {
+            element.#inDialog = true;
+        }
+        const view = element as IobWebComponent<InsightsSettings>;
+        view.socket = this.socket;
+        view.theme = this.theme;
+        view.settings = this.settings;
+        // fills the box of the host's dialog, and the column of the browser's `<dialog>`
+        element.style.flex = '1 1 auto';
+        element.style.minHeight = '0';
+        this.#dialogOpen = true;
+        try {
+            await this.openDialog({ title: this.text(NAME), element, width: DIALOG_WIDTH, height: DIALOG_HEIGHT });
+        } finally {
+            this.#dialogOpen = false;
+        }
     }
 
     protected override getStateIds(settings: InsightsSettings): string[] {
@@ -135,8 +203,11 @@ class WeatherInsightsElement extends IobWebComponent<InsightsSettings> {
         if (course.length < 2) {
             return '';
         }
-        const W = 560;
-        const H = 150;
+        // the enlarged view gets more units, so its texts and lines stay about as large as on the screen
+        const big = this.#inDialog;
+        const W = big ? 760 : 560;
+        const H = big ? 230 : 150;
+        const hourStep = big ? 6 : 12;
         const left = 34;
         const right = 6;
         const top = 8;
@@ -157,6 +228,7 @@ class WeatherInsightsElement extends IobWebComponent<InsightsSettings> {
 
         let svg = `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet" role="img">`;
         // health bands
+        const bandLevels = new Set<number>();
         for (const day of ['today', 'tomorrow', 'dayAfter'] as const) {
             const level = toNumber(v[`health.${day}.level`]);
             const from = toNumber(v[`health.${day}.peakFrom`]);
@@ -165,6 +237,7 @@ class WeatherInsightsElement extends IobWebComponent<InsightsSettings> {
                 const a = x(Math.max(from, t0));
                 const b = x(Math.min(to, t1));
                 svg += `<rect class="band l${level}" x="${a.toFixed(1)}" y="${top}" width="${Math.max(1, b - a).toFixed(1)}" height="${H - top - bottom}"/>`;
+                bandLevels.add(level);
             }
         }
         // grid
@@ -174,7 +247,7 @@ class WeatherInsightsElement extends IobWebComponent<InsightsSettings> {
             svg += `<line class="grid" x1="${left}" x2="${W - right}" y1="${gy}" y2="${gy}"/>`;
             svg += `<text class="axis" x="${left - 4}" y="${gy}" text-anchor="end" dominant-baseline="middle">${g}</text>`;
         }
-        // midnights with the name of the next day, hours 00 and 12 in local time
+        // midnights with the name of the next day, hours 00 and 12 (enlarged: every 6 h) in local time
         const first = new Date(t0);
         first.setHours(24, 0, 0, 0);
         const dayWords: WordKey[] = ['tomorrow', 'dayAfter'];
@@ -196,8 +269,8 @@ class WeatherInsightsElement extends IobWebComponent<InsightsSettings> {
         }
         const hourStart = new Date(t0);
         hourStart.setMinutes(0, 0, 0);
-        hourStart.setHours(Math.ceil(hourStart.getHours() / 12) * 12);
-        for (const d = hourStart; d.getTime() <= t1; d.setHours(d.getHours() + 12)) {
+        hourStart.setHours(Math.ceil(hourStart.getHours() / hourStep) * hourStep);
+        for (const d = hourStart; d.getTime() <= t1; d.setHours(d.getHours() + hourStep)) {
             const ts = d.getTime();
             if (ts >= t0) {
                 svg += `<text class="axis" x="${x(ts).toFixed(1)}" y="${H - 4}" text-anchor="middle">${String(d.getHours()).padStart(2, '0')}</text>`;
@@ -220,7 +293,22 @@ class WeatherInsightsElement extends IobWebComponent<InsightsSettings> {
             const nx = x(now).toFixed(1);
             svg += `<line class="now" x1="${nx}" x2="${nx}" y1="${top}" y2="${H - bottom}"/>`;
         }
-        return `<div class="chart">${svg}</svg></div>`;
+        let legend = '';
+        if (big) {
+            const lang = this.systemLang;
+            legend =
+                `<div class="legend"><span><i class="line"></i>${escapeXml(word('measured', lang))}</span>` +
+                `<span><i class="line dashed"></i>${escapeXml(word('forecast', lang))}</span>`;
+            if (bandLevels.size) {
+                const boxes = [...bandLevels]
+                    .sort((a, b) => a - b)
+                    .map(level => `<i class="box l${level}"></i>`)
+                    .join('');
+                legend += `<span>${boxes}${escapeXml(word('sensitivity', lang))}</span>`;
+            }
+            legend += '</div>';
+        }
+        return `<div class="chart">${svg}</svg></div>${legend}`;
     }
 
     #renderWarnings(v: Values): string {
@@ -310,7 +398,15 @@ class WeatherInsightsElement extends IobWebComponent<InsightsSettings> {
     }
 
     protected override render(): void {
-        this.#shadow.innerHTML = `<style>${STYLES}</style><div class="root">${this.#renderBody()}</div>`;
+        const enlarge = this.#canEnlarge();
+        this.#content.className = enlarge ? 'root clickable' : 'root';
+        this.#content.innerHTML = this.#renderBody();
+        this.#enlargeButton.hidden = !enlarge;
+        const label = word('enlarge', this.systemLang);
+        if (this.#enlargeButton.title !== label) {
+            this.#enlargeButton.title = label;
+            this.#enlargeButton.setAttribute('aria-label', label);
+        }
     }
 }
 

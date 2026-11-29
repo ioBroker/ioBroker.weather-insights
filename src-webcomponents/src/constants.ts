@@ -14,7 +14,15 @@ export type InsightsSettings = {
     showChart?: boolean;
     showWarnings?: boolean;
     showHealth?: boolean;
+    /** A click shows the element enlarged in a dialog of the host */
+    enlarge?: boolean;
 };
+
+/**
+ * Dispatched (cancelable) before the enlarged view opens; `detail` is `{ instance }`. A host that answers the click
+ * itself calls `preventDefault()`, and the element opens no dialog
+ */
+export const ENLARGE_EVENT = 'weather-insights-enlarge';
 
 /** The states of the instance the element shows (see `src/lib/objects.ts` of the adapter) */
 export const STATES = [

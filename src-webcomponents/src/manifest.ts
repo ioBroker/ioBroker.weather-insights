@@ -8,23 +8,26 @@ import type { WebComponentManifest } from '@iobroker/web-components';
 // with the extension: `vite.config.ts` imports this file, and Vite may load its config natively
 import { ICON_FILE, MODULE_FILE, TAG } from './constants.ts';
 
+/** The name of the component - also the title of its enlarged view, so the module imports it */
+export const NAME: ioBroker.Translated = {
+    en: 'Weather insights',
+    de: 'Wetter-Schlussfolgerungen',
+    ru: 'Выводы о погоде',
+    pt: 'Conclusões meteorológicas',
+    nl: 'Weerconclusies',
+    fr: 'Déductions météo',
+    it: 'Deduzioni meteo',
+    es: 'Conclusiones meteorológicas',
+    pl: 'Wnioski pogodowe',
+    uk: 'Висновки про погоду',
+    'zh-cn': '天气推断',
+};
+
 export const MANIFEST: WebComponentManifest = {
     $schema: 'https://raw.githubusercontent.com/ioBroker/web-components/main/schemas/manifest.json',
     manifestVersion: 1,
     tag: TAG,
-    name: {
-        en: 'Weather insights',
-        de: 'Wetter-Schlussfolgerungen',
-        ru: 'Выводы о погоде',
-        pt: 'Conclusões meteorológicas',
-        nl: 'Weerconclusies',
-        fr: 'Déductions météo',
-        it: 'Deduzioni meteo',
-        es: 'Conclusiones meteorológicas',
-        pl: 'Wnioski pogodowe',
-        uk: 'Висновки про погоду',
-        'zh-cn': '天气推断',
-    },
+    name: NAME,
     description: {
         en: 'Pressure course with tendency and Zambretti forecast, weather warnings and weather sensitivity (migraine) for today and the next days',
         de: 'Luftdruckverlauf mit Tendenz und Zambretti-Vorhersage, Wetterwarnungen und Wetterfühligkeit (Migräne) für heute und die nächsten Tage',
@@ -128,6 +131,23 @@ export const MANIFEST: WebComponentManifest = {
                     pl: 'Pokaż meteopatię',
                     uk: 'Показувати метеочутливість',
                     'zh-cn': '显示天气敏感',
+                },
+            },
+            enlarge: {
+                type: 'checkbox',
+                default: true,
+                label: {
+                    en: 'Enlarge on click',
+                    de: 'Bei Klick vergrößert anzeigen',
+                    ru: 'Увеличивать по щелчку',
+                    pt: 'Ampliar ao clicar',
+                    nl: 'Vergroten bij klikken',
+                    fr: 'Agrandir au clic',
+                    it: 'Ingrandisci al clic',
+                    es: 'Ampliar al hacer clic',
+                    pl: 'Powiększ po kliknięciu',
+                    uk: 'Збільшувати за клацанням',
+                    'zh-cn': '点击放大',
                 },
             },
         },

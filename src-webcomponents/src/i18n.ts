@@ -14,6 +14,7 @@ const EN = {
     fog: 'Fog',
     measured: 'measured',
     forecast: 'forecast',
+    enlarge: 'Enlarge',
 };
 
 export type WordKey = keyof typeof EN;
@@ -35,6 +36,7 @@ const WORDS: Partial<Record<ioBroker.Languages, Record<WordKey, string>>> = {
         fog: 'Nebel',
         measured: 'gemessen',
         forecast: 'Vorhersage',
+        enlarge: 'Vergrößern',
     },
     ru: {
         chooseInstance: 'Выберите экземпляр weather-insights в настройках',
@@ -51,6 +53,7 @@ const WORDS: Partial<Record<ioBroker.Languages, Record<WordKey, string>>> = {
         fog: 'Туман',
         measured: 'измерено',
         forecast: 'прогноз',
+        enlarge: 'Увеличить',
     },
     pt: {
         chooseInstance: 'Escolha uma instância de weather-insights nas definições',
@@ -67,6 +70,7 @@ const WORDS: Partial<Record<ioBroker.Languages, Record<WordKey, string>>> = {
         fog: 'Nevoeiro',
         measured: 'medido',
         forecast: 'previsão',
+        enlarge: 'Ampliar',
     },
     nl: {
         chooseInstance: 'Kies een instantie van weather-insights in de instellingen',
@@ -83,6 +87,7 @@ const WORDS: Partial<Record<ioBroker.Languages, Record<WordKey, string>>> = {
         fog: 'Mist',
         measured: 'gemeten',
         forecast: 'voorspelling',
+        enlarge: 'Vergroten',
     },
     fr: {
         chooseInstance: 'Choisissez une instance de weather-insights dans les paramètres',
@@ -99,6 +104,7 @@ const WORDS: Partial<Record<ioBroker.Languages, Record<WordKey, string>>> = {
         fog: 'Brouillard',
         measured: 'mesuré',
         forecast: 'prévision',
+        enlarge: 'Agrandir',
     },
     it: {
         chooseInstance: "Scegli un'istanza di weather-insights nelle impostazioni",
@@ -115,6 +121,7 @@ const WORDS: Partial<Record<ioBroker.Languages, Record<WordKey, string>>> = {
         fog: 'Nebbia',
         measured: 'misurato',
         forecast: 'previsione',
+        enlarge: 'Ingrandisci',
     },
     es: {
         chooseInstance: 'Elija una instancia de weather-insights en la configuración',
@@ -131,6 +138,7 @@ const WORDS: Partial<Record<ioBroker.Languages, Record<WordKey, string>>> = {
         fog: 'Niebla',
         measured: 'medido',
         forecast: 'pronóstico',
+        enlarge: 'Ampliar',
     },
     pl: {
         chooseInstance: 'Wybierz instancję weather-insights w ustawieniach',
@@ -147,6 +155,7 @@ const WORDS: Partial<Record<ioBroker.Languages, Record<WordKey, string>>> = {
         fog: 'Mgła',
         measured: 'zmierzone',
         forecast: 'prognoza',
+        enlarge: 'Powiększ',
     },
     uk: {
         chooseInstance: 'Виберіть екземпляр weather-insights у налаштуваннях',
@@ -163,6 +172,7 @@ const WORDS: Partial<Record<ioBroker.Languages, Record<WordKey, string>>> = {
         fog: 'Туман',
         measured: 'виміряно',
         forecast: 'прогноз',
+        enlarge: 'Збільшити',
     },
     'zh-cn': {
         chooseInstance: '请在设置中选择 weather-insights 实例',
@@ -179,6 +189,7 @@ const WORDS: Partial<Record<ioBroker.Languages, Record<WordKey, string>>> = {
         fog: '雾',
         measured: '实测',
         forecast: '预报',
+        enlarge: '放大',
     },
 };
 

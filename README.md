@@ -45,6 +45,10 @@ The web component `<iob-weather-insights>` shows the pressure with tendency and 
 level), the active warnings and the levels for today, tomorrow and the day after. It is available in vis-2, devices and
 Aura, and on the tab **Overview** of the instance settings (admin 8.3.10 or newer).
 
+A click on the widget (or on the button in its top right corner) shows it enlarged in a dialog, with the hours of the
+chart every 6 h and a legend. The setting **Enlarge on click** switches this off. In the edit mode of a host it does
+nothing.
+
 ## Configuration
 
 **Sensors**: pick the states of your sensors. The units are read from the objects (hPa, Pa, inHg, mmHg; °C, °F, K;
@@ -99,6 +103,10 @@ both groups and `health.suggestedSensitivity` names the sensitivity that separat
    Placeholder for the next version (at the beginning of the line):
    ### **WORK IN PROGRESS**
 -->
+### **WORK IN PROGRESS**
+
+- (@GermanBluefox) widget: a click shows it enlarged in a dialog, with a finer chart (every 6 h) and a legend; can be switched off in the settings
+
 ### 0.0.2 (2026-11-29)
 
 - (@GermanBluefox) the integration tests use `@iobroker/testing` instead of `@iobroker/legacy-testing`; they work with js-controller 8 now, which has no install script any more
