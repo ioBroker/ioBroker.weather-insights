@@ -99,6 +99,11 @@ both groups and `health.suggestedSensitivity` names the sensitivity that separat
    Placeholder for the next version (at the beginning of the line):
    ### **WORK IN PROGRESS**
 -->
+### **WORK IN PROGRESS**
+
+- (@GermanBluefox) the integration tests use `@iobroker/testing` instead of `@iobroker/legacy-testing`; they work with js-controller 8 now, which has no install script any more
+- (@GermanBluefox) first release with npm trusted publishing (provenance)
+
 ### 0.0.1 (2026-11-25)
 
 - (@GermanBluefox) initial release: pressure tendency, Zambretti, storm, humidity, ventilation, wind, frost, fog, thunderstorms, fronts and weather sensitivity
