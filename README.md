@@ -111,7 +111,7 @@ and not taken from the forecast - is `null`, the value of ioBroker for "no value
    Placeholder for the next version (at the beginning of the line):
    ### **WORK IN PROGRESS**
 -->
-### **WORK IN PROGRESS**
+### 0.0.4 (2026-12-13)
 
 - (@GermanBluefox) a sensor value is taken only if it is confirmed (`ack = true`); a value with `ack = false` is ignored and logged once
 - (@GermanBluefox) the buttons `health.migraineToday` and `health.migraineYesterday` are write-only (`read: false`), as the role `button` requires
