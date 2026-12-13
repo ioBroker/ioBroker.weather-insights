@@ -11,6 +11,8 @@ export declare class WeatherInsightsAdapter extends Adapter {
     private readonly buffers;
     private readonly inputs;
     private readonly configured;
+    /** Inputs whose unconfirmed value was ignored and logged once */
+    private readonly unconfirmed;
     private forecast;
     private diary;
     private lastColdFront;
@@ -29,6 +31,15 @@ export declare class WeatherInsightsAdapter extends Adapter {
     private toSeaLevel;
     private currentTemperature;
     private parseValue;
+    /**
+     * Whether the value of a sensor is a measurement: confirmed by its adapter (ack = true). A value with ack = false is
+     * a command or a value that is not set yet, and it is ignored; logged once per state, as a script may write a sensor
+     * value without ack.
+     *
+     * @param id the state of the sensor
+     * @param state its value
+     */
+    private isMeasurement;
     private addValue;
     private setupInputs;
     /** Loads the last 25 hours of an input from the history instance. */

@@ -7,6 +7,8 @@ export interface StateDef {
     type: ioBroker.CommonType;
     role: string;
     unit?: string;
+    /** false for a button: it is only written */
+    read?: boolean;
     write?: boolean;
     states?: Record<string, string>;
     min?: number;

@@ -100,7 +100,13 @@ exports.STATES = [
     },
     { id: 'humidity.dewPoint', name: 'Dew point', type: 'number', role: 'value.temperature.dewpoint', unit: '°C' },
     { id: 'humidity.frostPoint', name: 'Frost point', type: 'number', role: 'value.temperature', unit: '°C' },
-    { id: 'humidity.absolute', name: 'Absolute humidity', type: 'number', role: 'value.humidity', unit: 'g/m³' },
+    {
+        id: 'humidity.absolute',
+        name: 'Absolute humidity',
+        type: 'number',
+        role: 'value.humidity.absolute',
+        unit: 'g/m³',
+    },
     { id: 'humidity.spread', name: 'Spread temperature - dew point', type: 'number', role: 'value', unit: 'K' },
     { id: 'humidity.cloudBase', name: 'Cloud base above ground', type: 'number', role: 'value.distance', unit: 'm' },
     {
@@ -112,7 +118,13 @@ exports.STATES = [
     },
     { id: 'humidity.muggyText', name: 'Mugginess', type: 'string', role: 'text' },
     { id: 'indoor.dewPoint', name: 'Indoor dew point', type: 'number', role: 'value.temperature.dewpoint', unit: '°C' },
-    { id: 'indoor.absolute', name: 'Indoor absolute humidity', type: 'number', role: 'value.humidity', unit: 'g/m³' },
+    {
+        id: 'indoor.absolute',
+        name: 'Indoor absolute humidity',
+        type: 'number',
+        role: 'value.humidity.absolute',
+        unit: 'g/m³',
+    },
     { id: 'indoor.moldRisk', name: 'Mould risk', type: 'number', role: 'value.warning', states: LEVEL_0_3 },
     { id: 'indoor.moldText', name: 'Mould risk', type: 'string', role: 'text' },
     {
@@ -218,12 +230,20 @@ exports.STATES = [
     ...healthDay('health.today'),
     ...healthDay('health.tomorrow'),
     ...healthDay('health.dayAfter'),
-    { id: 'health.migraineToday', name: 'Record a migraine today', type: 'boolean', role: 'button', write: true },
+    {
+        id: 'health.migraineToday',
+        name: 'Record a migraine today',
+        type: 'boolean',
+        role: 'button',
+        read: false,
+        write: true,
+    },
     {
         id: 'health.migraineYesterday',
         name: 'Record a migraine yesterday',
         type: 'boolean',
         role: 'button',
+        read: false,
         write: true,
     },
     {

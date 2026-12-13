@@ -123,6 +123,8 @@ export class WeatherInsightsAdapter extends Adapter {
     private readonly buffers: Record<Quantity, SeriesBuffer>;
     private readonly inputs = new Map<string, Input[]>();
     private readonly configured = new Set<Quantity>();
+    /** Inputs whose unconfirmed value was ignored and logged once */
+    private readonly unconfirmed = new Set<string>();
     private forecast: Forecast | null = null;
     private diary: DiaryEntry[] = [];
     private lastColdFront = 0;
@@ -236,7 +238,7 @@ export class WeatherInsightsAdapter extends Adapter {
                 name: def.name,
                 type: def.type,
                 role: def.role,
-                read: true,
+                read: def.read !== false,
                 write: !!def.write,
             };
             if (def.unit) {
@@ -367,6 +369,31 @@ export class WeatherInsightsAdapter extends Adapter {
         return undefined;
     }
 
+    /**
+     * Whether the value of a sensor is a measurement: confirmed by its adapter (ack = true). A value with ack = false is
+     * a command or a value that is not set yet, and it is ignored; logged once per state, as a script may write a sensor
+     * value without ack.
+     *
+     * @param id the state of the sensor
+     * @param state its value
+     */
+    private isMeasurement(id: string, state: ioBroker.State | null | undefined): state is ioBroker.State {
+        if (!state) {
+            return false;
+        }
+        if (state.ack) {
+            this.unconfirmed.delete(id);
+            return true;
+        }
+        if (!this.unconfirmed.has(id)) {
+            this.unconfirmed.add(id);
+            this.log.info(
+                `The value ${state.val} of ${id} is ignored: it is not confirmed (ack = false). A sensor value must be written with ack = true`,
+            );
+        }
+        return false;
+    }
+
     private addValue(input: Input, state: ioBroker.State | null | undefined): void {
         if (!state || state.val === null || state.val === undefined) {
             return;
@@ -410,7 +437,10 @@ export class WeatherInsightsAdapter extends Adapter {
                     await this.backfill(input, defaultHistory);
                 }
             }
-            this.addValue(input, await this.getForeignStateAsync(id));
+            const state = await this.getForeignStateAsync(id);
+            if (this.isMeasurement(id, state)) {
+                this.addValue(input, state);
+            }
             await this.subscribeForeignStatesAsync(id);
         }
     }
@@ -447,8 +477,10 @@ export class WeatherInsightsAdapter extends Adapter {
     private async onStateChange(id: string, state: ioBroker.State | null | undefined): Promise<void> {
         const inputs = this.inputs.get(id);
         if (inputs) {
-            for (const input of inputs) {
-                this.addValue(input, state);
+            if (this.isMeasurement(id, state)) {
+                for (const input of inputs) {
+                    this.addValue(input, state);
+                }
             }
             return;
         }

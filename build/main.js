@@ -63,6 +63,8 @@ class WeatherInsightsAdapter extends adapter_core_1.Adapter {
     buffers;
     inputs = new Map();
     configured = new Set();
+    /** Inputs whose unconfirmed value was ignored and logged once */
+    unconfirmed = new Set();
     forecast = null;
     diary = [];
     lastColdFront = 0;
@@ -167,7 +169,7 @@ class WeatherInsightsAdapter extends adapter_core_1.Adapter {
                 name: def.name,
                 type: def.type,
                 role: def.role,
-                read: true,
+                read: def.read !== false,
                 write: !!def.write,
             };
             if (def.unit) {
@@ -298,6 +300,28 @@ class WeatherInsightsAdapter extends adapter_core_1.Adapter {
         }
         return undefined;
     }
+    /**
+     * Whether the value of a sensor is a measurement: confirmed by its adapter (ack = true). A value with ack = false is
+     * a command or a value that is not set yet, and it is ignored; logged once per state, as a script may write a sensor
+     * value without ack.
+     *
+     * @param id the state of the sensor
+     * @param state its value
+     */
+    isMeasurement(id, state) {
+        if (!state) {
+            return false;
+        }
+        if (state.ack) {
+            this.unconfirmed.delete(id);
+            return true;
+        }
+        if (!this.unconfirmed.has(id)) {
+            this.unconfirmed.add(id);
+            this.log.info(`The value ${state.val} of ${id} is ignored: it is not confirmed (ack = false). A sensor value must be written with ack = true`);
+        }
+        return false;
+    }
     addValue(input, state) {
         if (!state || state.val === null || state.val === undefined) {
             return;
@@ -337,7 +361,10 @@ class WeatherInsightsAdapter extends adapter_core_1.Adapter {
                     await this.backfill(input, defaultHistory);
                 }
             }
-            this.addValue(input, await this.getForeignStateAsync(id));
+            const state = await this.getForeignStateAsync(id);
+            if (this.isMeasurement(id, state)) {
+                this.addValue(input, state);
+            }
             await this.subscribeForeignStatesAsync(id);
         }
     }
@@ -368,8 +395,10 @@ class WeatherInsightsAdapter extends adapter_core_1.Adapter {
     async onStateChange(id, state) {
         const inputs = this.inputs.get(id);
         if (inputs) {
-            for (const input of inputs) {
-                this.addValue(input, state);
+            if (this.isMeasurement(id, state)) {
+                for (const input of inputs) {
+                    this.addValue(input, state);
+                }
             }
             return;
         }

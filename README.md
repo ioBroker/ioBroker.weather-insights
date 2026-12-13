@@ -56,6 +56,10 @@ m/s, km/h, mph, kn). An absolute pressure sensor measures the station pressure; 
 altitude. "Detect automatically" compares the value with the forecast (or the standard atmosphere) once at start and
 logs the result.
 
+Only confirmed values (`ack = true`) are measurements: a value with `ack = false` is a command or a value that no
+adapter confirmed, and it is ignored (logged once per state). A script that writes a sensor value into `0_userdata.0`
+must write it with `ack = true`: `setState(id, value, true)`.
+
 If the pressure state is recorded by the default history instance, the adapter loads the last 24 hours at start, so the
 tendency is available immediately. Otherwise it needs 3 hours of data first. The course of the values is kept in the
 data directory of the instance and survives restarts.
@@ -84,7 +88,11 @@ Sensitivity "high" multiplies the limits by 0.7, "low" by 1.3. `health.today.tex
 These are technical starting values, **not medically validated limits**. To fit them to yourself, press
 `health.migraineToday` (or `health.migraineYesterday`) on days with migraine. The adapter keeps the largest 6 h change
 of each day in `health.diary` (JSON, editable). With at least 14 days and 3 migraine days, `health.analysis` compares
-both groups and `health.suggestedSensitivity` names the sensitivity that separates them best.
+both groups and `health.suggestedSensitivity` names the sensitivity that separates them best (`low`, `normal` or
+`high`; `null` as long as the diary is too short).
+
+A value that cannot be calculated yet - the pressure tendency without 3 hours of data, a sensor that is not configured
+and not taken from the forecast - is `null`, the value of ioBroker for "no value".
 
 ## Rules used
 
@@ -103,6 +111,12 @@ both groups and `health.suggestedSensitivity` names the sensitivity that separat
    Placeholder for the next version (at the beginning of the line):
    ### **WORK IN PROGRESS**
 -->
+### **WORK IN PROGRESS**
+
+- (@GermanBluefox) a sensor value is taken only if it is confirmed (`ack = true`); a value with `ack = false` is ignored and logged once
+- (@GermanBluefox) the buttons `health.migraineToday` and `health.migraineYesterday` are write-only (`read: false`), as the role `button` requires
+- (@GermanBluefox) the absolute humidity (`humidity.absolute`, `indoor.absolute`) has the role `value.humidity.absolute`
+
 ### 0.0.3 (2026-11-29)
 
 - (@GermanBluefox) widget: a click shows it enlarged in a dialog, with a finer chart (every 6 h) and a legend; can be switched off in the settings
